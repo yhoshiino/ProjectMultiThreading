@@ -184,7 +184,7 @@ void ParticleSimulation::ApplyCohesion()
 	* La glu : deux grains de glu proches (mais pas en contact) s'attirent un peu.
 	* La portée dépasse une cellule : on regarde 2 cellules de chaque côté (5 x 5 cellules).
 	*/
-	const float _minDistance = settings.radius * 2.0f;
+	const float _minDistance = settings.radius * 0.5f;
 	const float _reach = _minDistance * settings.gooReach;
 	const float _reachSquared = _reach * _reach;
 	const int _cellReach = static_cast<int>(ceil(_reach / grid.GetCellSize()));

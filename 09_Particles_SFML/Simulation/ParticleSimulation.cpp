@@ -69,10 +69,6 @@ void ParticleSimulation::Step(const float _deltaTime, const MouseInput& _mouse, 
 	stats.Reset();
 
 
-
-
-
-
 	for (int _substep = 0; _substep < settings.substeps; ++_substep)
 	{
 		{

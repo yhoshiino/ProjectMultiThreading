@@ -76,7 +76,7 @@ void ParticleWindow::HandleKey(const sf::Keyboard::Key _key)
 		window.close();
 		break;
 	case sf::Keyboard::Key::M:
-		multithreaded = !multithreaded;
+		simulation.multithreaded = !simulation.multithreaded;
 		ApplyThreading();
 		break;
 	case sf::Keyboard::Key::Up:
@@ -188,5 +188,5 @@ void ParticleWindow::EndFrame()
 
 void ParticleWindow::ApplyThreading()
 {
-	simulation.SetThreading(multithreaded, threadCount);
+	simulation.SetThreading(simulation.multithreaded, threadCount);
 }

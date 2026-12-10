@@ -70,6 +70,8 @@ public:
 
 	uint64_t GetChecksum() const; // Empreinte des particules : deux simulations identiques ont la même
 
+	bool multithreaded = false;
+
 private:
 	void Integrate(const float _subDeltaTime, const MouseInput& _mouse);
 	void BuildGrid();
@@ -86,6 +88,6 @@ private:
 	ContactStats stats;
 	UniformGrid grid; // Taille de cellule = diamètre : deux particules en contact sont dans des cellules voisines
 
-	bool multithreaded = false;
+
 	int threadCount = 1;
 };

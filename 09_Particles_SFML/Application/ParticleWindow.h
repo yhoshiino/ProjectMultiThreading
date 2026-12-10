@@ -44,7 +44,7 @@ private:
 	TraceRecorder trace;
 	sf::VertexArray vertices;
 
-	bool multithreaded = false;
+	//bool multithreaded = false;
 	int threadCount = 1;
 	bool paused = false;
 	bool screenshotRequested = false;

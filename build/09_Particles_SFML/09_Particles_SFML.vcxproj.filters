@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\Main.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleBench.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleTest.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleWindow.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Rendu\ParticleRenderer.cpp">
+      <Filter>Rendu</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ContactStats.cpp">
+      <Filter>Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleSimulation.cpp">
+      <Filter>Simulation</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleAppSettings.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleBench.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleTest.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleWindow.h">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Rendu\ParticleRenderer.h">
+      <Filter>Rendu</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ContactStats.h">
+      <Filter>Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleSimulation.h">
+      <Filter>Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleTypes.h">
+      <Filter>Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\BenchReport.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\Benchmark.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\BuildMode.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\HardwareInfo.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\LaunchMenu.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\OutputFolder.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\Profiler.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\ScreenCapture.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\SfmlHud.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\ThreadPool.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\TraceRecorder.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\UniformGrid.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Application">
+      <UniqueIdentifier>{CF5C8424-D741-34C1-AC3B-AA3157D0A749}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Common">
+      <UniqueIdentifier>{3F3AA308-416E-38BD-AEEA-42715954BA41}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Rendu">
+      <UniqueIdentifier>{2332B6A9-3F4A-3B70-A579-0425141ACF5B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Simulation">
+      <UniqueIdentifier>{D73FE87C-290F-31B5-BD38-2E07B96ACC4D}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

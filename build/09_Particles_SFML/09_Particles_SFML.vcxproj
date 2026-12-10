@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D2079636-5554-3853-BCC3-06B787CFEF58}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.28000.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>09_Particles_SFML</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\09_Particles_SFML\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">09_Particles_SFML.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">09_Particles_SFML</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <LocalDebuggerWorkingDirectory Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML</LocalDebuggerWorkingDirectory>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\09_Particles_SFML\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">09_Particles_SFML.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">09_Particles_SFML</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <LocalDebuggerWorkingDirectory Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/include"</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SDLCheck>true</SDLCheck>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;UNICODE;_UNICODE;_CONSOLE;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;UNICODE;_UNICODE;_CONSOLE;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E copy_if_different C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/bin/sfml-graphics-d-3.dll C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/bin/sfml-window-d-3.dll C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/bin/sfml-system-d-3.dll C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/Debug
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\lib\sfml-graphics-d.lib;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\lib\sfml-window-d.lib;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\lib\sfml-system-d.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/Debug/09_Particles_SFML.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/Debug/09_Particles_SFML.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/include"</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SDLCheck>true</SDLCheck>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;UNICODE;_UNICODE;_CONSOLE;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;UNICODE;_UNICODE;_CONSOLE;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E copy_if_different C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/bin/sfml-graphics-3.dll C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/bin/sfml-window-3.dll C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/bin/sfml-system-3.dll C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/Release
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\lib\sfml-graphics.lib;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\lib\sfml-window.lib;C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\ThirdParty\SFML\lib\sfml-system.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/Release/09_Particles_SFML.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/Release/09_Particles_SFML.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules -BC:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build --check-stamp-file C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\09_Particles_SFML\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules -BC:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build --check-stamp-file C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\09_Particles_SFML\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\Main.cpp" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleAppSettings.h" />
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleBench.cpp" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleBench.h" />
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleTest.cpp" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleTest.h" />
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleWindow.cpp" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleWindow.h" />
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Rendu\ParticleRenderer.cpp" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Rendu\ParticleRenderer.h" />
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ContactStats.cpp" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ContactStats.h" />
+    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleSimulation.cpp" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleSimulation.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleTypes.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\BenchReport.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\Benchmark.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\BuildMode.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\HardwareInfo.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\LaunchMenu.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\OutputFolder.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\Profiler.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\ScreenCapture.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\SfmlHud.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\ThreadPool.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\TraceRecorder.h" />
+    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\UniformGrid.h" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\ZERO_CHECK.vcxproj">
+      <Project>{6C8FA937-8DD0-35C3-918A-045C746D5CDD}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

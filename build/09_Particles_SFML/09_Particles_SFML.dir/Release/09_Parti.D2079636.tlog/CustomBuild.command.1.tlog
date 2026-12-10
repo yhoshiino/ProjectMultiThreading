@@ -1,0 +1,10 @@
+^C:\USERS\NPEYGOURDI\DOWNLOADS\PROJET09_SUJET1_PARTICULES\09_PARTICLES_SFML\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules -BC:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build --check-stamp-file C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build/09_Particles_SFML/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

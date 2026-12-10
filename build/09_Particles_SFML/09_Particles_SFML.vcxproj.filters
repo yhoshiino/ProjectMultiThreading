@@ -1,105 +1,105 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\Main.cpp">
+    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\Main.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleBench.cpp">
+    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleTest.cpp">
+    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleWindow.cpp">
+    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Rendu\ParticleRenderer.cpp">
+    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.cpp">
       <Filter>Rendu</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ContactStats.cpp">
+    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.cpp">
       <Filter>Simulation</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleSimulation.cpp">
+    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.cpp">
       <Filter>Simulation</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleAppSettings.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleAppSettings.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleBench.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleTest.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Application\ParticleWindow.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Rendu\ParticleRenderer.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.h">
       <Filter>Rendu</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ContactStats.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.h">
       <Filter>Simulation</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleSimulation.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.h">
       <Filter>Simulation</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\Simulation\ParticleTypes.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleTypes.h">
       <Filter>Simulation</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\BenchReport.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\BenchReport.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\Benchmark.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\Benchmark.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\BuildMode.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\BuildMode.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\HardwareInfo.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\HardwareInfo.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\LaunchMenu.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\LaunchMenu.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\OutputFolder.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\OutputFolder.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\Profiler.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\Profiler.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\ScreenCapture.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\ScreenCapture.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\SfmlHud.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\SfmlHud.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\ThreadPool.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\ThreadPool.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\TraceRecorder.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\TraceRecorder.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\Common\UniformGrid.h">
+    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\UniformGrid.h">
       <Filter>Common</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\09_Particles_SFML\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Application">
-      <UniqueIdentifier>{CF5C8424-D741-34C1-AC3B-AA3157D0A749}</UniqueIdentifier>
+      <UniqueIdentifier>{61A5BA2D-1AC9-3351-BD7B-41721B275922}</UniqueIdentifier>
     </Filter>
     <Filter Include="Common">
-      <UniqueIdentifier>{3F3AA308-416E-38BD-AEEA-42715954BA41}</UniqueIdentifier>
+      <UniqueIdentifier>{520D5748-F11A-3C47-8E8C-3851912CAAE1}</UniqueIdentifier>
     </Filter>
     <Filter Include="Rendu">
-      <UniqueIdentifier>{2332B6A9-3F4A-3B70-A579-0425141ACF5B}</UniqueIdentifier>
+      <UniqueIdentifier>{13D8EE8F-4337-3CF5-8F0E-77C9BC920ADB}</UniqueIdentifier>
     </Filter>
     <Filter Include="Simulation">
-      <UniqueIdentifier>{D73FE87C-290F-31B5-BD38-2E07B96ACC4D}</UniqueIdentifier>
+      <UniqueIdentifier>{6BF8002E-715A-3CA9-B019-4AB9C35B4CF4}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

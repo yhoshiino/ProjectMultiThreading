@@ -2,10 +2,10 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "09_Particles_SFML/Debug/09_Particles_SFML.exe"
+			"path" : "09_Particles_SFML/Release/09_Particles_SFML.exe"
 		},
 		{
-			"path" : "09_Particles_SFML/Debug/09_Particles_SFML.pdb"
+			"path" : "09_Particles_SFML/Release/09_Particles_SFML.pdb"
 		}
 	],
 	"backtrace" : 2,
@@ -59,7 +59,7 @@
 			{
 				"command" : 4,
 				"file" : 3,
-				"line" : 24,
+				"line" : 28,
 				"parent" : 4
 			},
 			{
@@ -104,7 +104,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "/DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++20 -MDd"
+					"fragment" : "/DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MD"
 				},
 				{
 					"backtrace" : 8,
@@ -138,16 +138,16 @@
 			[
 				{
 					"backtrace" : 10,
-					"path" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML"
+					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules"
+					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading"
 				},
 				{
 					"backtrace" : 3,
 					"isSystem" : true,
-					"path" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/ThirdParty/SFML/include"
+					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/ThirdParty/SFML/include"
 				}
 			],
 			"language" : "CXX",
@@ -173,7 +173,7 @@
 	],
 	"debugger" : 
 	{
-		"workingDirectory" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML"
+		"workingDirectory" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
 	},
 	"dependencies" : 
 	[
@@ -187,26 +187,26 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "/DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -MDd",
+				"fragment" : "/DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -MD",
 				"role" : "flags"
 			},
 			{
-				"fragment" : "/machine:x64 /debug /INCREMENTAL /subsystem:console",
+				"fragment" : "/machine:x64 /INCREMENTAL:NO /subsystem:console",
 				"role" : "flags"
 			},
 			{
 				"backtrace" : 3,
-				"fragment" : "C:\\Users\\npeygourdi\\Downloads\\Projet09_Sujet1_Particules\\ThirdParty\\SFML\\lib\\sfml-graphics-d.lib",
+				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-				"fragment" : "C:\\Users\\npeygourdi\\Downloads\\Projet09_Sujet1_Particules\\ThirdParty\\SFML\\lib\\sfml-window-d.lib",
+				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-				"fragment" : "C:\\Users\\npeygourdi\\Downloads\\Projet09_Sujet1_Particules\\ThirdParty\\SFML\\lib\\sfml-system-d.lib",
+				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system.lib",
 				"role" : "libraries"
 			},
 			{

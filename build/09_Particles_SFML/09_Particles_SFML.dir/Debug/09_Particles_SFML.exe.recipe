@@ -2,10 +2,10 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\x64\Debug\ZERO_CHECK</FullPath>
+      <FullPath>C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\build\x64\Debug\ZERO_CHECK</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\npeygourdi\Downloads\Projet09_Sujet1_Particules\build\09_Particles_SFML\Debug\09_Particles_SFML.exe</FullPath>
+      <FullPath>C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\build\09_Particles_SFML\Debug\09_Particles_SFML.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

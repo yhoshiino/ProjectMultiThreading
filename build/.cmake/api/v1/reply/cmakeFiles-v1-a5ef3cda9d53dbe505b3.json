@@ -2,50 +2,50 @@
 	"globsDependent" : 
 	[
 		{
-			"expression" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/*.cpp",
+			"expression" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/*.cpp",
 			"paths" : 
 			[
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/Main.cpp",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/ParticleBench.cpp",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/ParticleTest.cpp",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/ParticleWindow.cpp",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Rendu/ParticleRenderer.cpp",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Simulation/ContactStats.cpp",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Simulation/ParticleSimulation.cpp"
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/Main.cpp",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleBench.cpp",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleTest.cpp",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleWindow.cpp",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Rendu/ParticleRenderer.cpp",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ContactStats.cpp",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ParticleSimulation.cpp"
 			],
 			"recurse" : true
 		},
 		{
-			"expression" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/*.h",
+			"expression" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/*.h",
 			"paths" : 
 			[
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/ParticleAppSettings.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/ParticleBench.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/ParticleTest.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Application/ParticleWindow.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Rendu/ParticleRenderer.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Simulation/ContactStats.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Simulation/ParticleSimulation.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/09_Particles_SFML/Simulation/ParticleTypes.h"
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleAppSettings.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleBench.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleTest.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleWindow.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Rendu/ParticleRenderer.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ContactStats.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ParticleSimulation.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ParticleTypes.h"
 			],
 			"recurse" : true
 		},
 		{
-			"expression" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/*.h",
+			"expression" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/*.h",
 			"paths" : 
 			[
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/BenchReport.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/Benchmark.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/BuildMode.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/HardwareInfo.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/LaunchMenu.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/OutputFolder.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/Profiler.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/ScreenCapture.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/SfmlHud.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/ThreadPool.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/TraceRecorder.h",
-				"C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/Common/UniformGrid.h"
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/BenchReport.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/Benchmark.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/BuildMode.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/HardwareInfo.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/LaunchMenu.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/OutputFolder.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/Profiler.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/ScreenCapture.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/SfmlHud.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/ThreadPool.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/TraceRecorder.h",
+				"C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/Common/UniformGrid.h"
 			],
 			"recurse" : true
 		}
@@ -180,8 +180,8 @@
 	"kind" : "cmakeFiles",
 	"paths" : 
 	{
-		"build" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules/build",
-		"source" : "C:/Users/npeygourdi/Downloads/Projet09_Sujet1_Particules"
+		"build" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/build",
+		"source" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading"
 	},
 	"version" : 
 	{

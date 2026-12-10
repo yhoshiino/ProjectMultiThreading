@@ -68,26 +68,58 @@ void ParticleSimulation::Step(const float _deltaTime, const MouseInput& _mouse, 
 	lastSubDeltaTime = _subDeltaTime;
 	stats.Reset();
 
-
-	for (int _substep = 0; _substep < settings.substeps; ++_substep)
-	{
+	if (multithreaded) {
+		cout << "MultiThread : " << multithreaded << endl;
+		thread integrate(Integrate, _subDeltaTime, _mouse);
+		thread build(BuildGrid);
+		thread collisions(SolveCollisions);
+		thread cohesion(ApplyCohesion);
+		for (int _substep = 0; _substep < settings.substeps; ++_substep)
 		{
-			StageScope _scope(_profile, "Integration");
-			Integrate(_subDeltaTime, _mouse);
-		}
-		{
-			StageScope _scope(_profile, "Grille");
-			BuildGrid();
-		}
-		{
-			StageScope _scope(_profile, "Collisions");
-			SolveCollisions();
-		}
-		{
-			StageScope _scope(_profile, "Cohesion");
-			ApplyCohesion();
+			{
+				StageScope _scope(_profile, "Integration");
+				Integrate(_subDeltaTime, _mouse);
+			}
+			{
+				StageScope _scope(_profile, "Grille");
+				BuildGrid();
+			}
+			{
+				StageScope _scope(_profile, "Collisions");
+				SolveCollisions();
+			}
+			{
+				StageScope _scope(_profile, "Cohesion");
+				ApplyCohesion();
+			}
 		}
 	}
+	else {
+		cout << "MultiThread : " << multithreaded << endl;
+		for (int _substep = 0; _substep < settings.substeps; ++_substep)
+		{
+			{
+				StageScope _scope(_profile, "Integration");
+				Integrate(_subDeltaTime, _mouse);
+			}
+			{
+				StageScope _scope(_profile, "Grille");
+				BuildGrid();
+			}
+			{
+				StageScope _scope(_profile, "Collisions");
+				SolveCollisions();
+			}
+			{
+				StageScope _scope(_profile, "Cohesion");
+				ApplyCohesion();
+			}
+		}
+	}
+		
+
+
+	
 }
 
 void ParticleSimulation::Integrate(const float _subDeltaTime, const MouseInput& _mouse)

@@ -23,5 +23,5 @@ private:
 	sf::Color SpeedColor(const float _speed, const Material _material) const;
 
 	/* Les couleurs déjà calculées, par vitesse arrondie : on ne refait pas le calcul à chaque particule */
-	mutable unordered_map<int, sf::Color> colorCache;
+	/*mutable unordered_map<int, sf::Color> colorCache;*/
 };

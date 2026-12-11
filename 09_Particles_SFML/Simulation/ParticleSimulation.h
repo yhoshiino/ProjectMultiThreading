@@ -2,12 +2,14 @@
 
 #include <cstdint>
 #include <iostream>
+#include <memory>
 #include <random>
 #include <string>
 #include <vector>
 
 #include "Common/SfmlHud.h"
 #include "Common/UniformGrid.h"
+#include "Common/ThreadPool.h"
 #include "Simulation/ContactStats.h"
 #include "Simulation/ParticleTypes.h"
 
@@ -15,13 +17,11 @@ using namespace std;
 
 /*
 * ============================================================
-* SUJET 1 - PARTICULES : LA SIMULATION (MONO-THREAD)
+* SUJET 1 - PARTICULES : LA SIMULATION (MONO ou MULTI-THREAD)
 * ============================================================
 *
 * Des dizaines de milliers de particules tombent dans une boîte et se poussent les unes les autres.
 * Deux matériaux : le SABLE, et la GLU (le premier quart des particules créées), dont les grains s'attirent à distance.
-* Le code est propre, mais tout tourne sur UN thread : ça rame.
-* Votre travail : le rendre multithread (pool de threads, tâches), sans changer le résultat.
 *
 * Une frame = 8 sous-pas. Chaque sous-pas :
 *   1. Integration : la gravité, la turbulence et la souris déplacent chaque particule (intégration de Verlet)
@@ -29,6 +29,10 @@ using namespace std;
 *   3. Collisions  : deux particules qui se chevauchent sont écartées, puis on les garde dans la boîte
 *   4. Cohesion    : les grains de glu proches s'attirent
 * Le dessin est fait par ParticleRenderer.
+*
+* MULTITHREAD : chaque étape découpe les particules en lots de taille FIXE (BATCH_SIZE) et les confie au pool.
+* Les lots ne dépendent pas du nombre de threads : le résultat est identique en mono et en multi.
+* Dans une étape, un lot n'écrit que dans SES particules (ou son tampon) : aucune data race.
 */
 class ParticleSimulation
 {
@@ -38,7 +42,7 @@ public:
 	void Reset(const int _count);
 	void AddParticles(const int _count);
 
-	/* Le mode et le nombre de threads choisis au clavier. À VOUS de vous en servir */
+	/* Le mode et le nombre de threads choisis au clavier */
 	void SetThreading(const bool _multithreaded, const int _threadCount);
 	string GetModeLabel() const;
 
@@ -71,14 +75,25 @@ public:
 
 	uint64_t GetChecksum() const; // Empreinte des particules : deux simulations identiques ont la même
 
+
 	bool multithreaded = false;
 
+
 private:
+	/* Les 4 étapes d'un sous-pas : elles découpent le travail en lots et attendent la fin */
 	void Integrate(const float _subDeltaTime, const MouseInput& _mouse);
 	void BuildGrid();
 	void SolveCollisions();
 	void ApplyCohesion();
+
+	/* Le travail d'UN lot [_begin, _end[ */
+	void IntegrateRange(const int _batch, const int _begin, const int _end, const float _subDeltaTime, const MouseInput& _mouse);
+	void SolveCollisionsRange(const int _batch, const int _begin, const int _end);
+	void ApplyCohesionRange(const int _begin, const int _end);
+	void ApplyCorrections(const int _begin, const int _end, const bool _keepInWorld);
+
 	void KeepInWorld(Particle& _particle) const;
+	void EnsurePool(); // Crée ou recrée le pool si le mode ou le nombre de threads a changé
 
 	SimulationSettings settings;
 	unsigned int seed;
@@ -89,6 +104,20 @@ private:
 	ContactStats stats;
 	UniformGrid grid; // Taille de cellule = diamètre : deux particules en contact sont dans des cellules voisines
 
+	//micro opti
+	const float _mouseRadiusSquared = settings.mouseRadius * settings.mouseRadius;
+	const float _minDistance = settings.radius * 2.0f;
+	const float _minDistanceSquared = _minDistance * _minDistance;
+	const float _reach = _minDistance * settings.gooReach;
+	const float _reachSquared = _reach * _reach;
+	const float _radius = settings.radius;
 
 	int threadCount = 1;
+
+	/* Multithread */
+	static constexpr int BATCH_SIZE = 1024;
+	unique_ptr<ThreadPool> pool;
+	vector<sf::Vector2f> corrections;
+	vector<vector<float>> batchOverlaps;
+	uint32_t noiseStep = 0;
 };

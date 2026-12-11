@@ -138,16 +138,16 @@
 			[
 				{
 					"backtrace" : 10,
-					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
+					"path" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading"
+					"path" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading"
 				},
 				{
 					"backtrace" : 3,
 					"isSystem" : true,
-					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/ThirdParty/SFML/include"
+					"path" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading/ThirdParty/SFML/include"
 				}
 			],
 			"language" : "CXX",
@@ -173,7 +173,7 @@
 	],
 	"debugger" : 
 	{
-		"workingDirectory" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
+		"workingDirectory" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
 	},
 	"dependencies" : 
 	[
@@ -196,17 +196,17 @@
 			},
 			{
 				"backtrace" : 3,
-				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics-d.lib",
+				"fragment" : "C:\\Users\\tbouaifel\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics-d.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window-d.lib",
+				"fragment" : "C:\\Users\\tbouaifel\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window-d.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system-d.lib",
+				"fragment" : "C:\\Users\\tbouaifel\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system-d.lib",
 				"role" : "libraries"
 			},
 			{

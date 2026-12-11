@@ -186,129 +186,146 @@ void ParticleSimulation::BuildGrid()
 /* ------------------------------------------------------------
 * Collisions
 *
-* Phase 1 (en parallèle) : chaque particule LIT les positions (inchangées pendant la phase) et calcule
-*   la somme des poussées de ses voisines, qu'elle écrit dans SA case corrections[_index].
-* Phase 2 (en parallèle) : chaque particule applique SA correction, puis reste dans la boîte.
-* Aucun lot n'écrit dans une particule d'un autre lot : pas de data race, résultat identique en mono et en multi.
+* MÊME algorithme qu'en mono : chaque paire est résolue tout de suite, dans les DEUX particules.
+* Pour éviter les data races, on parcourt la grille par LIGNES de cellules :
+* une particule n'écrit que dans les cellules voisines (1 cellule autour), donc deux lignes séparées
+* de 3 lignes n'ont aucune particule en commun. On fait 3 passes (lignes 0,3,6... puis 1,4,7... puis 2,5,8...)
+* et, dans une passe, les lignes sont réparties entre les threads.
+* L'ordre de traitement ne dépend PAS du nombre de threads : résultat identique en mono et en multi.
 * ------------------------------------------------------------ */
 
 void ParticleSimulation::SolveCollisions()
 {
+	const int _rowCount = grid.GetRowCount();
 	const int _particleCount = static_cast<int>(particles.size());
-	const int _batchCount = (_particleCount + BATCH_SIZE - 1) / BATCH_SIZE;
+	constexpr int _stride = 3; // Portée 1 cellule => 2 * 1 + 1
 
-	corrections.resize(_particleCount);
-	batchOverlaps.resize(_batchCount);
-	for (vector<float>& _overlaps : batchOverlaps)
+	for (int _color = 0; _color < _stride; ++_color)
 	{
-		_overlaps.clear();
-	}
-
-	pool->ParallelFor(_particleCount, BATCH_SIZE, [&](const int _batch, const int _begin, const int _end) {
-		SolveCollisionsRange(_batch, _begin, _end);
-		});
-	pool->ParallelFor(_particleCount, BATCH_SIZE, [&](const int, const int _begin, const int _end) {
-		ApplyCorrections(_begin, _end, true);
-		});
-
-	/* Fusion des stats dans l'ordre des lots : même ordre qu'en mono, donc même résultat */
-	for (const vector<float>& _overlaps : batchOverlaps)
-	{
-		for (const float _overlap : _overlaps)
+		const int _bandCount = (_rowCount - _color + _stride - 1) / _stride;
+		if (_bandCount <= 0)
 		{
-			stats.Record(_overlap);
+			continue;
+		}
+
+		batchOverlaps.resize(_bandCount);
+		for (vector<float>& _overlaps : batchOverlaps)
+		{
+			_overlaps.clear();
+		}
+
+		/* Un lot = une ligne de cellules ; les lignes d'une même passe sont indépendantes */
+		pool->ParallelFor(_bandCount, 1, [&](const int _batch, const int _begin, const int _end) {
+			for (int _band = _begin; _band < _end; ++_band)
+			{
+				SolveCollisionsRow(_color + _band * _stride, batchOverlaps[_batch]);
+			}
+			});
+
+		/* Fusion des stats dans l'ordre des lignes : même ordre en mono et en multi */
+		for (const vector<float>& _overlaps : batchOverlaps)
+		{
+			for (const float _overlap : _overlaps)
+			{
+				stats.Record(_overlap);
+			}
 		}
 	}
+
+	pool->ParallelFor(_particleCount, BATCH_SIZE, [&](const int, const int _begin, const int _end) {
+		for (int _index = _begin; _index < _end; ++_index)
+		{
+			KeepInWorld(particles[_index]);
+		}
+		});
 }
 
-void ParticleSimulation::SolveCollisionsRange(const int _batch, const int _begin, const int _end)
+void ParticleSimulation::SolveCollisionsRow(const int _cellY, vector<float>& _overlaps)
 {
-	for (int _index = _begin; _index < _end; ++_index)
+	for (int _cellX = 0; _cellX < grid.GetColumnCount(); ++_cellX)
 	{
-		const int _cellX = grid.CellX(grid.CellOf(_index));
-		const int _cellY = grid.CellY(grid.CellOf(_index));
-		sf::Vector2f _sum(0.0f, 0.0f);
-
-		/* La cellule de la particule et ses 8 voisines */
-		for (int _y = max(_cellY - 1, 0); _y <= min(_cellY + 1, grid.GetRowCount() - 1); ++_y)
+		const int _ownCell = grid.CellAt(_cellX, _cellY);
+		for (int _ownSlot = grid.CellBegin(_ownCell); _ownSlot < grid.CellEnd(_ownCell); ++_ownSlot)
 		{
-			for (int _x = max(_cellX - 1, 0); _x <= min(_cellX + 1, grid.GetColumnCount() - 1); ++_x)
+			const int _index = grid.ItemAt(_ownSlot);
+
+			/* La cellule de la particule et ses 8 voisines */
+			for (int _y = max(_cellY - 1, 0); _y <= min(_cellY + 1, grid.GetRowCount() - 1); ++_y)
 			{
-				const int _cell = grid.CellAt(_x, _y);
-				for (int _slot = grid.CellBegin(_cell); _slot < grid.CellEnd(_cell); ++_slot)
+				for (int _x = max(_cellX - 1, 0); _x <= min(_cellX + 1, grid.GetColumnCount() - 1); ++_x)
 				{
-					const int _other = grid.ItemAt(_slot);
-					if (_other == _index)
+					const int _cell = grid.CellAt(_x, _y);
+					for (int _slot = grid.CellBegin(_cell); _slot < grid.CellEnd(_cell); ++_slot)
 					{
-						continue;
-					}
-
-					const sf::Vector2f _delta = particles[_index].position - particles[_other].position;
-					const float _distanceSquared = _delta.x * _delta.x + _delta.y * _delta.y;
-					if (_distanceSquared < _minDistanceSquared && _distanceSquared > 1e-6f)
-					{
-						/* Je recule de la moitié du chevauchement : MA part seulement, l'autre calcule la sienne */
-						const float _distance = sqrt(_distanceSquared);
-						const float _overlap = _minDistance - _distance;
-						_sum += _delta / _distance * (0.5f * _overlap);
-
-						if (_other > _index)
+						const int _other = grid.ItemAt(_slot);
+						if (_other <= _index)
 						{
-							batchOverlaps[_batch].push_back(_overlap); // Chaque paire comptée une seule fois
+							continue; // Chaque paire une seule fois
+						}
+
+						const sf::Vector2f _delta = particles[_index].position - particles[_other].position;
+						const float _distanceSquared = _delta.x * _delta.x + _delta.y * _delta.y;
+						if (_distanceSquared < _minDistanceSquared && _distanceSquared > 1e-6f)
+						{
+							/* Chacune recule de la moitié du chevauchement */
+							const float _distance = sqrt(_distanceSquared);
+							const float _overlap = _minDistance - _distance;
+							const sf::Vector2f _push = _delta / _distance * (0.5f * _overlap);
+							particles[_index].position += _push;
+							particles[_other].position -= _push; // Sans risque : aucune autre ligne de la passe n'arrive ici
+							_overlaps.push_back(_overlap);
 						}
 					}
 				}
 			}
 		}
-		corrections[_index] = _sum; // J'écris UNIQUEMENT dans ma case
-	}
-}
-
-void ParticleSimulation::ApplyCorrections(const int _begin, const int _end, const bool _keepInWorld)
-{
-	for (int _index = _begin; _index < _end; ++_index)
-	{
-		particles[_index].position += corrections[_index];
-		if (_keepInWorld)
-		{
-			KeepInWorld(particles[_index]);
-		}
 	}
 }
 
 /* ------------------------------------------------------------
-* Cohésion : même principe que les collisions (calcul dans corrections, puis application)
+* Cohésion : même principe que les collisions, avec une portée de _cellReach cellules
+* (donc des lignes séparées de 2 * _cellReach + 1 lignes)
 * ------------------------------------------------------------ */
 
 void ParticleSimulation::ApplyCohesion()
 {
-	const int _particleCount = static_cast<int>(particles.size());
-	corrections.resize(_particleCount);
+	const int _cellReach = static_cast<int>(ceil(_reach / grid.GetCellSize()));
+	const int _stride = 2 * _cellReach + 1;
+	const int _rowCount = grid.GetRowCount();
 
-	pool->ParallelFor(_particleCount, BATCH_SIZE, [&](const int, const int _begin, const int _end) {
-		ApplyCohesionRange(_begin, _end);
-		});
-	pool->ParallelFor(_particleCount, BATCH_SIZE, [&](const int, const int _begin, const int _end) {
-		ApplyCorrections(_begin, _end, false);
-		});
+	for (int _color = 0; _color < _stride; ++_color)
+	{
+		const int _bandCount = (_rowCount - _color + _stride - 1) / _stride;
+		if (_bandCount <= 0)
+		{
+			continue;
+		}
+
+		pool->ParallelFor(_bandCount, 1, [&](const int, const int _begin, const int _end) {
+			for (int _band = _begin; _band < _end; ++_band)
+			{
+				ApplyCohesionRow(_color + _band * _stride, _cellReach);
+			}
+			});
+	}
 }
 
-void ParticleSimulation::ApplyCohesionRange(const int _begin, const int _end)
+void ParticleSimulation::ApplyCohesionRow(const int _cellY, const int _cellReach)
 {
 	/*
 	* La glu : deux grains de glu proches (mais pas en contact) s'attirent un peu.
-	* La portée dépasse une cellule : on regarde 2 cellules de chaque côté (5 x 5 cellules).
+	* La portée dépasse une cellule : on regarde _cellReach cellules de chaque côté.
 	*/
-	const int _cellReach = static_cast<int>(ceil(_reach / grid.GetCellSize()));
-
-	for (int _index = _begin; _index < _end; ++_index)
+	for (int _cellX = 0; _cellX < grid.GetColumnCount(); ++_cellX)
 	{
-		sf::Vector2f _sum(0.0f, 0.0f);
-
-		if (particles[_index].material == Material::Goo)
+		const int _ownCell = grid.CellAt(_cellX, _cellY);
+		for (int _ownSlot = grid.CellBegin(_ownCell); _ownSlot < grid.CellEnd(_ownCell); ++_ownSlot)
 		{
-			const int _cellX = grid.CellX(grid.CellOf(_index));
-			const int _cellY = grid.CellY(grid.CellOf(_index));
+			const int _index = grid.ItemAt(_ownSlot);
+			if (particles[_index].material != Material::Goo)
+			{
+				continue;
+			}
 
 			for (int _y = max(_cellY - _cellReach, 0); _y <= min(_cellY + _cellReach, grid.GetRowCount() - 1); ++_y)
 			{
@@ -318,7 +335,7 @@ void ParticleSimulation::ApplyCohesionRange(const int _begin, const int _end)
 					for (int _slot = grid.CellBegin(_cell); _slot < grid.CellEnd(_cell); ++_slot)
 					{
 						const int _other = grid.ItemAt(_slot);
-						if (_other == _index || particles[_other].material != Material::Goo)
+						if (_other <= _index || particles[_other].material != Material::Goo)
 						{
 							continue;
 						}
@@ -328,13 +345,14 @@ void ParticleSimulation::ApplyCohesionRange(const int _begin, const int _end)
 						if (_distanceSquared < _reachSquared && _distanceSquared > _minDistanceSquared)
 						{
 							const float _distance = sqrt(_distanceSquared);
-							_sum += _delta / _distance * (settings.gooStrength * (_distance - _minDistance));
+							const sf::Vector2f _pull = _delta / _distance * (settings.gooStrength * (_distance - _minDistance));
+							particles[_index].position += _pull;
+							particles[_other].position -= _pull;
 						}
 					}
 				}
 			}
 		}
-		corrections[_index] = _sum; // Écrit aussi (0, 0) pour le sable : le tampon est réutilisé
 	}
 }
 

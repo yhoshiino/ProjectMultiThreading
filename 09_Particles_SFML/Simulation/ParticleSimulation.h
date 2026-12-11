@@ -32,7 +32,8 @@ using namespace std;
 *
 * MULTITHREAD : chaque étape découpe les particules en lots de taille FIXE (BATCH_SIZE) et les confie au pool.
 * Les lots ne dépendent pas du nombre de threads : le résultat est identique en mono et en multi.
-* Dans une étape, un lot n'écrit que dans SES particules (ou son tampon) : aucune data race.
+* Intégration : un lot n'écrit que dans SES particules. Collisions et cohésion : la grille est parcourue par lignes
+* de cellules, en plusieurs passes, de sorte que deux lignes traitées en même temps ne partagent aucune particule.
 */
 class ParticleSimulation
 {
@@ -86,11 +87,10 @@ private:
 	void SolveCollisions();
 	void ApplyCohesion();
 
-	/* Le travail d'UN lot [_begin, _end[ */
+	/* Le travail d'UN lot [_begin, _end[ ou d'UNE ligne de cellules */
 	void IntegrateRange(const int _batch, const int _begin, const int _end, const float _subDeltaTime, const MouseInput& _mouse);
-	void SolveCollisionsRange(const int _batch, const int _begin, const int _end);
-	void ApplyCohesionRange(const int _begin, const int _end);
-	void ApplyCorrections(const int _begin, const int _end, const bool _keepInWorld);
+	void SolveCollisionsRow(const int _cellY, vector<float>& _overlaps);
+	void ApplyCohesionRow(const int _cellY, const int _cellReach);
 
 	void KeepInWorld(Particle& _particle) const;
 	void EnsurePool(); // Crée ou recrée le pool si le mode ou le nombre de threads a changé
@@ -115,9 +115,8 @@ private:
 	int threadCount = 1;
 
 	/* Multithread */
-	static constexpr int BATCH_SIZE = 1024;
-	unique_ptr<ThreadPool> pool;
-	vector<sf::Vector2f> corrections;
-	vector<vector<float>> batchOverlaps;
-	uint32_t noiseStep = 0;
+	static constexpr int BATCH_SIZE = 1024;      // Taille d'un lot : FIXE, indépendante du nombre de threads
+	unique_ptr<ThreadPool> pool;                 // 0 thread = mono
+	vector<vector<float>> batchOverlaps;         // Un tableau par lot : chevauchements, fusionnés dans l'ordre pour les stats
+	uint32_t noiseStep = 0;                      // Change à chaque Integrate : renouvelle la turbulence
 };

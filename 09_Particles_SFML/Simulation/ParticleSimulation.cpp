@@ -5,6 +5,7 @@
 
 namespace
 {
+	constexpr float MAX_STEP_RADIUS_FRACTION = 0.5f;
 	/* Mélange (graine, pas, lot) en une graine : chaque lot a son propre flux de nombres aléatoires */
 	uint32_t MixSeed(const uint32_t _a, const uint32_t _b, const uint32_t _c)
 	{
@@ -141,6 +142,9 @@ void ParticleSimulation::IntegrateRange(const int _batch, const int _begin, cons
 	minstd_rand _random(MixSeed(seed, noiseStep, static_cast<uint32_t>(_batch)));
 	normal_distribution<float> _noise(0.0f, 1.0f);
 
+	const float _maxStep = settings.radius * MAX_STEP_RADIUS_FRACTION;
+	const float _maxStepSquared = _maxStep * _maxStep;
+
 	for (int _index = _begin; _index < _end; ++_index)
 	{
 		Particle& _particle = particles[_index];
@@ -163,11 +167,10 @@ void ParticleSimulation::IntegrateRange(const int _batch, const int _begin, cons
 		/* Verlet : nouvelle position = position + vitesse + accélération * dt² */
 		sf::Vector2f _velocity = (_particle.position - _particle.previousPosition) * settings.damping;
 
-		/* Vitesse plafonnée à un rayon par sous-pas : une particule ne traverse jamais sa voisine */
 		const float _stepSquared = _velocity.x * _velocity.x + _velocity.y * _velocity.y;
-		if (_stepSquared > settings.radius * settings.radius)
+		if (_stepSquared > _maxStepSquared)
 		{
-			_velocity *= settings.radius / sqrt(_stepSquared);
+			_velocity *= _maxStep / sqrt(_stepSquared);
 		}
 		_particle.previousPosition = _particle.position;
 		_particle.position += _velocity + _acceleration * (_subDeltaTime * _subDeltaTime);

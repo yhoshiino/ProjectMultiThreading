@@ -46,11 +46,7 @@
 		{
 			"backtrace" : 0,
 			"isGenerated" : true,
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-ZERO_CHECK-Debug-da80be1667615ef7d9aa.json
-			"path" : "build/CMakeFiles/6bd259e996049b355a79114dda94efe3/generate.stamp.rule",
-========
 			"path" : "build/CMakeFiles/73d43a93cc6d568925ec2544fae4bdd7/generate.stamp.rule",
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-ZERO_CHECK-Debug-d0fd7413e3c041911c0c.json
 			"sourceGroupIndex" : 0
 		}
 	],

@@ -150,28 +150,16 @@
 			[
 				{
 					"backtrace" : 10,
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
-					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
-				},
-				{
-					"backtrace" : 10,
-					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading"
-========
 					"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/09_Particles_SFML"
 				},
 				{
 					"backtrace" : 10,
 					"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				},
 				{
 					"backtrace" : 3,
 					"isSystem" : true,
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
-					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/ThirdParty/SFML/include"
-========
 					"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/ThirdParty/SFML/include"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				}
 			],
 			"language" : "CXX",
@@ -197,11 +185,7 @@
 	],
 	"debugger" : 
 	{
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
-		"workingDirectory" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
-========
 		"workingDirectory" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/09_Particles_SFML"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 	},
 	"dependencies" : 
 	[
@@ -228,29 +212,17 @@
 			},
 			{
 				"backtrace" : 3,
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
-				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics.lib",
-========
 				"fragment" : "D:\\SteamLibrary\\steamapps\\common\\Celeste\\Mods\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics.lib",
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
-				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window.lib",
-========
 				"fragment" : "D:\\SteamLibrary\\steamapps\\common\\Celeste\\Mods\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window.lib",
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
-				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system.lib",
-========
 				"fragment" : "D:\\SteamLibrary\\steamapps\\common\\Celeste\\Mods\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system.lib",
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				"role" : "libraries"
 			},
 			{

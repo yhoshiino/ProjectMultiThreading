@@ -2,11 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-<<<<<<< Updated upstream
-      <FullPath>C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\build\x64\Release\ZERO_CHECK</FullPath>
-=======
       <FullPath>D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\build\x64\Release\ZERO_CHECK</FullPath>
->>>>>>> Stashed changes
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

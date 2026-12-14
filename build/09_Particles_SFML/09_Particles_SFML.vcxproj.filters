@@ -1,27 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-<<<<<<< Updated upstream
-    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\Main.cpp">
-      <Filter>Application</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.cpp">
-      <Filter>Application</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.cpp">
-      <Filter>Application</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.cpp">
-      <Filter>Application</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.cpp">
-      <Filter>Rendu</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.cpp">
-      <Filter>Simulation</Filter>
-    </ClCompile>
-    <ClCompile Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.cpp">
-=======
     <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\Main.cpp">
       <Filter>Application</Filter>
     </ClCompile>
@@ -41,71 +20,10 @@
       <Filter>Simulation</Filter>
     </ClCompile>
     <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.cpp">
->>>>>>> Stashed changes
       <Filter>Simulation</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-<<<<<<< Updated upstream
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleAppSettings.h">
-      <Filter>Application</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.h">
-      <Filter>Application</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.h">
-      <Filter>Application</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.h">
-      <Filter>Application</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.h">
-      <Filter>Rendu</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.h">
-      <Filter>Simulation</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.h">
-      <Filter>Simulation</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleTypes.h">
-      <Filter>Simulation</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\BenchReport.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\Benchmark.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\BuildMode.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\HardwareInfo.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\LaunchMenu.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\OutputFolder.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\Profiler.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\ScreenCapture.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\SfmlHud.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\ThreadPool.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\TraceRecorder.h">
-      <Filter>Common</Filter>
-    </ClInclude>
-    <ClInclude Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\Common\UniformGrid.h">
-=======
     <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleAppSettings.h">
       <Filter>Application</Filter>
     </ClInclude>
@@ -167,27 +85,10 @@
       <Filter>Common</Filter>
     </ClInclude>
     <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\UniformGrid.h">
->>>>>>> Stashed changes
       <Filter>Common</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-<<<<<<< Updated upstream
-    <CustomBuild Include="C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\CMakeLists.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <Filter Include="Application">
-      <UniqueIdentifier>{61A5BA2D-1AC9-3351-BD7B-41721B275922}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Common">
-      <UniqueIdentifier>{520D5748-F11A-3C47-8E8C-3851912CAAE1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Rendu">
-      <UniqueIdentifier>{13D8EE8F-4337-3CF5-8F0E-77C9BC920ADB}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Simulation">
-      <UniqueIdentifier>{6BF8002E-715A-3CA9-B019-4AB9C35B4CF4}</UniqueIdentifier>
-=======
     <CustomBuild Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -202,7 +103,6 @@
     </Filter>
     <Filter Include="Simulation">
       <UniqueIdentifier>{3B18AD2C-774F-3F14-B106-F72A65D99D11}</UniqueIdentifier>
->>>>>>> Stashed changes
     </Filter>
   </ItemGroup>
 </Project>

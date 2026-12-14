@@ -15,11 +15,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/cache-v2-713fe2b71b5371eadeb4.json
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.43.34808/bin/Hostx64/x64/lib.exe"
-========
 			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/lib.exe"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/cache-v2-5d0e10800f05dcd3d1dc.json
 		},
 		{
 			"name" : "CMAKE_CACHEFILE_DIR",
@@ -31,11 +27,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/cache-v2-713fe2b71b5371eadeb4.json
-			"value" : "c:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/build"
-========
 			"value" : "d:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/build"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/cache-v2-5d0e10800f05dcd3d1dc.json
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -331,11 +323,7 @@
 				}
 			],
 			"type" : "STATIC",
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/cache-v2-713fe2b71b5371eadeb4.json
-			"value" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/build/CMakeFiles/pkgRedirects"
-========
 			"value" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/build/CMakeFiles/pkgRedirects"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/cache-v2-5d0e10800f05dcd3d1dc.json
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -395,11 +383,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/cache-v2-713fe2b71b5371eadeb4.json
-			"value" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading"
-========
 			"value" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/cache-v2-5d0e10800f05dcd3d1dc.json
 		},
 		{
 			"name" : "CMAKE_INSTALL_PREFIX",
@@ -427,9 +411,6 @@
 				}
 			],
 			"type" : "FILEPATH",
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/cache-v2-713fe2b71b5371eadeb4.json
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.43.34808/bin/Hostx64/x64/link.exe"
-========
 			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe"
 		},
 		{
@@ -443,7 +424,6 @@
 			],
 			"type" : "INTERNAL",
 			"value" : "CMakeLists.txt"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/cache-v2-5d0e10800f05dcd3d1dc.json
 		},
 		{
 			"name" : "CMAKE_MODULE_LINKER_FLAGS",
@@ -975,11 +955,7 @@
 				}
 			],
 			"type" : "STATIC",
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/cache-v2-713fe2b71b5371eadeb4.json
-			"value" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/build"
-========
 			"value" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/build"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/cache-v2-5d0e10800f05dcd3d1dc.json
 		},
 		{
 			"name" : "Projet09_IS_TOP_LEVEL",
@@ -1003,11 +979,7 @@
 				}
 			],
 			"type" : "STATIC",
-<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/cache-v2-713fe2b71b5371eadeb4.json
-			"value" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading"
-========
 			"value" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading"
->>>>>>>> Stashed changes:build/.cmake/api/v1/reply/cache-v2-5d0e10800f05dcd3d1dc.json
 		}
 	],
 	"kind" : "cache",

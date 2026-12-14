@@ -8,9 +8,9 @@
 #include <vector>
 
 #include "Common/SfmlHud.h"
-#include "Common/UniformGrid.h"
 #include "Common/ThreadPool.h"
 #include "Simulation/ContactStats.h"
+#include "Simulation/ParticleGrid.h"
 #include "Simulation/ParticleTypes.h"
 
 using namespace std;
@@ -89,7 +89,7 @@ private:
 
 	/* Le travail d'UN lot [_begin, _end[ ou d'UNE ligne de cellules */
 	void IntegrateRange(const int _batch, const int _begin, const int _end, const float _subDeltaTime, const MouseInput& _mouse);
-	void SolveCollisionsRow(const int _cellY, vector<float>& _overlaps);
+	void SolveCollisionsRow(const int _cellY, ContactStats::Batch& _stats);
 	void ApplyCohesionRow(const int _cellY, const int _cellReach);
 
 	void KeepInWorld(Particle& _particle) const;
@@ -102,7 +102,7 @@ private:
 	vector<Particle> particles;
 	float lastSubDeltaTime = 1.0f / 480.0f;
 	ContactStats stats;
-	UniformGrid grid; // Taille de cellule = diamètre : deux particules en contact sont dans des cellules voisines
+	ParticleGrid grid; // Taille de cellule = diamètre : deux particules en contact sont dans des cellules voisines
 
 	//micro opti
 	const float _mouseRadiusSquared = settings.mouseRadius * settings.mouseRadius;
@@ -117,6 +117,6 @@ private:
 	/* Multithread */
 	static constexpr int BATCH_SIZE = 1024;      // Taille d'un lot : FIXE, indépendante du nombre de threads
 	unique_ptr<ThreadPool> pool;                 // 0 thread = mono
-	vector<vector<float>> batchOverlaps;         // Un tableau par lot : chevauchements, fusionnés dans l'ordre pour les stats
+	vector<ContactStats::Batch> batchStats;      // Un lot de stats par ligne de cellules : fusionnés dans l'ordre
 	uint32_t noiseStep = 0;                      // Change à chaque Integrate : renouvelle la turbulence
 };

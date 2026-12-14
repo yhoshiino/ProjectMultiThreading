@@ -5,6 +5,7 @@
 
 namespace
 {
+	constexpr float MAX_STEP_RADIUS_FRACTION = 0.5f;
 	/* Mélange (graine, pas, lot) en une graine : chaque lot a son propre flux de nombres aléatoires */
 	uint32_t MixSeed(const uint32_t _a, const uint32_t _b, const uint32_t _c)
 	{
@@ -141,6 +142,9 @@ void ParticleSimulation::IntegrateRange(const int _batch, const int _begin, cons
 	minstd_rand _random(MixSeed(seed, noiseStep, static_cast<uint32_t>(_batch)));
 	normal_distribution<float> _noise(0.0f, 1.0f);
 
+	const float _maxStep = settings.radius * MAX_STEP_RADIUS_FRACTION;
+	const float _maxStepSquared = _maxStep * _maxStep;
+
 	for (int _index = _begin; _index < _end; ++_index)
 	{
 		Particle& _particle = particles[_index];
@@ -163,11 +167,10 @@ void ParticleSimulation::IntegrateRange(const int _batch, const int _begin, cons
 		/* Verlet : nouvelle position = position + vitesse + accélération * dt² */
 		sf::Vector2f _velocity = (_particle.position - _particle.previousPosition) * settings.damping;
 
-		/* Vitesse plafonnée à un rayon par sous-pas : une particule ne traverse jamais sa voisine */
 		const float _stepSquared = _velocity.x * _velocity.x + _velocity.y * _velocity.y;
-		if (_stepSquared > settings.radius * settings.radius)
+		if (_stepSquared > _maxStepSquared)
 		{
-			_velocity *= settings.radius / sqrt(_stepSquared);
+			_velocity *= _maxStep / sqrt(_stepSquared);
 		}
 		_particle.previousPosition = _particle.position;
 		_particle.position += _velocity + _acceleration * (_subDeltaTime * _subDeltaTime);
@@ -175,12 +178,12 @@ void ParticleSimulation::IntegrateRange(const int _batch, const int _begin, cons
 }
 
 /* ------------------------------------------------------------
-* Grille (mono-thread pour l'instant)
+* Grille (construite par le pool : voir ParticleGrid.h)
 * ------------------------------------------------------------ */
 
 void ParticleSimulation::BuildGrid()
 {
-	grid.Build(static_cast<int>(particles.size()), [this](const int _index) { return particles[_index].position; });
+	grid.Build(*pool, static_cast<int>(particles.size()), [this](const int _index) { return particles[_index].position; }, BATCH_SIZE);
 }
 
 /* ------------------------------------------------------------
@@ -208,27 +211,20 @@ void ParticleSimulation::SolveCollisions()
 			continue;
 		}
 
-		batchOverlaps.resize(_bandCount);
-		for (vector<float>& _overlaps : batchOverlaps)
-		{
-			_overlaps.clear();
-		}
+		batchStats.assign(_bandCount, ContactStats::Batch());
 
 		/* Un lot = une ligne de cellules ; les lignes d'une même passe sont indépendantes */
 		pool->ParallelFor(_bandCount, 1, [&](const int _batch, const int _begin, const int _end) {
 			for (int _band = _begin; _band < _end; ++_band)
 			{
-				SolveCollisionsRow(_color + _band * _stride, batchOverlaps[_batch]);
+				SolveCollisionsRow(_color + _band * _stride, batchStats[_batch]);
 			}
 			});
 
 		/* Fusion des stats dans l'ordre des lignes : même ordre en mono et en multi */
-		for (const vector<float>& _overlaps : batchOverlaps)
+		for (const ContactStats::Batch& _batch : batchStats)
 		{
-			for (const float _overlap : _overlaps)
-			{
-				stats.Record(_overlap);
-			}
+			stats.Merge(_batch);
 		}
 	}
 
@@ -240,7 +236,7 @@ void ParticleSimulation::SolveCollisions()
 		});
 }
 
-void ParticleSimulation::SolveCollisionsRow(const int _cellY, vector<float>& _overlaps)
+void ParticleSimulation::SolveCollisionsRow(const int _cellY, ContactStats::Batch& _stats)
 {
 	for (int _cellX = 0; _cellX < grid.GetColumnCount(); ++_cellX)
 	{
@@ -273,7 +269,7 @@ void ParticleSimulation::SolveCollisionsRow(const int _cellY, vector<float>& _ov
 							const sf::Vector2f _push = _delta / _distance * (0.5f * _overlap);
 							particles[_index].position += _push;
 							particles[_other].position -= _push; // Sans risque : aucune autre ligne de la passe n'arrive ici
-							_overlaps.push_back(_overlap);
+							stats.Record(_stats, _overlap);
 						}
 					}
 				}

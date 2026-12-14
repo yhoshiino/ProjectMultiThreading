@@ -98,6 +98,11 @@ void ParticleSimulation::Step(const float _deltaTime, const MouseInput& _mouse, 
 	stats.Reset();
 	EnsurePool();
 
+	{
+		StageScope _scope(_profile, "Tri");
+		SortParticlesByCell();
+	}
+
 	for (int _substep = 0; _substep < settings.substeps; ++_substep)
 	{
 		{
@@ -186,6 +191,21 @@ void ParticleSimulation::BuildGrid()
 	grid.Build(*pool, static_cast<int>(particles.size()), [this](const int _index) { return particles[_index].position; }, BATCH_SIZE);
 }
 
+/*
+* OPTI : une fois par frame, on réécrit le tableau des particules dans l'ordre des cellules de la grille.
+* Des particules voisines à l'écran deviennent voisines en mémoire : le cache du processeur sert bien plus souvent.
+*/
+void ParticleSimulation::SortParticlesByCell()
+{
+	BuildGrid();
+	vector<Particle> _sorted(particles.size());
+	for (size_t _slot = 0; _slot < particles.size(); ++_slot)
+	{
+		_sorted[_slot] = particles[grid.ItemAt(static_cast<int>(_slot))];
+	}
+	particles.swap(_sorted);
+}
+
 /* ------------------------------------------------------------
 * Collisions
 *
@@ -211,6 +231,7 @@ void ParticleSimulation::SolveCollisions()
 			continue;
 		}
 
+		batchStats.assign(_bandCount, ContactBatch()); // OPTI : un petit compteur par ligne, plus de tableau de chevauchements
 		batchStats.assign(_bandCount, ContactStats::Batch());
 
 		/* Un lot = une ligne de cellules ; les lignes d'une même passe sont indépendantes */
@@ -221,6 +242,12 @@ void ParticleSimulation::SolveCollisions()
 			}
 			});
 
+		/* Fusion : une somme et un maximum ne dépendent pas de l'ordre, et on ne prend le verrou qu'une fois par ligne */
+		for (const ContactBatch& _lineStats : batchStats)
+		{
+			stats.Merge(_lineStats);
+		}
+	}
 		/* Fusion des stats dans l'ordre des lignes : même ordre en mono et en multi */
 		for (const ContactStats::Batch& _batch : batchStats)
 		{
@@ -236,41 +263,46 @@ void ParticleSimulation::SolveCollisions()
 		});
 }
 
-void ParticleSimulation::SolveCollisionsRow(const int _cellY, ContactStats::Batch& _stats)
+void ParticleSimulation::SolveCollisionsRow(const int _cellY, ContactBatch& _batch)
 {
-	for (int _cellX = 0; _cellX < grid.GetColumnCount(); ++_cellX)
+	const int _columnCount = grid.GetColumnCount();
+	const int _firstRow = max(_cellY - 1, 0);
+	const int _lastRow = min(_cellY + 1, grid.GetRowCount() - 1);
+
+	for (int _cellX = 0; _cellX < _columnCount; ++_cellX)
 	{
 		const int _ownCell = grid.CellAt(_cellX, _cellY);
+		const int _firstColumn = max(_cellX - 1, 0);
+		const int _lastColumn = min(_cellX + 1, _columnCount - 1);
+
 		for (int _ownSlot = grid.CellBegin(_ownCell); _ownSlot < grid.CellEnd(_ownCell); ++_ownSlot)
 		{
 			const int _index = grid.ItemAt(_ownSlot);
 
-			/* La cellule de la particule et ses 8 voisines */
-			for (int _y = max(_cellY - 1, 0); _y <= min(_cellY + 1, grid.GetRowCount() - 1); ++_y)
+			/* OPTI : les cellules d'une même ligne se suivent dans la grille : les 3 voisines forment UNE seule plage de cases */
+			for (int _y = _firstRow; _y <= _lastRow; ++_y)
 			{
-				for (int _x = max(_cellX - 1, 0); _x <= min(_cellX + 1, grid.GetColumnCount() - 1); ++_x)
+				const int _firstSlot = grid.CellBegin(grid.CellAt(_firstColumn, _y));
+				const int _lastSlot = grid.CellEnd(grid.CellAt(_lastColumn, _y));
+				for (int _slot = _firstSlot; _slot < _lastSlot; ++_slot)
 				{
-					const int _cell = grid.CellAt(_x, _y);
-					for (int _slot = grid.CellBegin(_cell); _slot < grid.CellEnd(_cell); ++_slot)
+					const int _other = grid.ItemAt(_slot);
+					if (_other <= _index)
 					{
-						const int _other = grid.ItemAt(_slot);
-						if (_other <= _index)
-						{
-							continue; // Chaque paire une seule fois
-						}
+						continue; // Chaque paire une seule fois
+					}
 
-						const sf::Vector2f _delta = particles[_index].position - particles[_other].position;
-						const float _distanceSquared = _delta.x * _delta.x + _delta.y * _delta.y;
-						if (_distanceSquared < _minDistanceSquared && _distanceSquared > 1e-6f)
-						{
-							/* Chacune recule de la moitié du chevauchement */
-							const float _distance = sqrt(_distanceSquared);
-							const float _overlap = _minDistance - _distance;
-							const sf::Vector2f _push = _delta / _distance * (0.5f * _overlap);
-							particles[_index].position += _push;
-							particles[_other].position -= _push; // Sans risque : aucune autre ligne de la passe n'arrive ici
-							stats.Record(_stats, _overlap);
-						}
+					const sf::Vector2f _delta = particles[_index].position - particles[_other].position;
+					const float _distanceSquared = _delta.x * _delta.x + _delta.y * _delta.y;
+					if (_distanceSquared < _minDistanceSquared && _distanceSquared > 1e-6f)
+					{
+						/* Chacune recule de la moitié du chevauchement */
+						const float _distance = sqrt(_distanceSquared);
+						const float _overlap = _minDistance - _distance;
+						const sf::Vector2f _push = _delta / _distance * (0.5f * _overlap);
+						particles[_index].position += _push;
+						particles[_other].position -= _push; // Sans risque : aucune autre ligne de la passe n'arrive ici
+						stats.Count(_batch, _overlap);
 					}
 				}
 			}
@@ -312,9 +344,16 @@ void ParticleSimulation::ApplyCohesionRow(const int _cellY, const int _cellReach
 	* La glu : deux grains de glu proches (mais pas en contact) s'attirent un peu.
 	* La portée dépasse une cellule : on regarde _cellReach cellules de chaque côté.
 	*/
-	for (int _cellX = 0; _cellX < grid.GetColumnCount(); ++_cellX)
+	const int _columnCount = grid.GetColumnCount();
+	const int _firstRow = max(_cellY - _cellReach, 0);
+	const int _lastRow = min(_cellY + _cellReach, grid.GetRowCount() - 1);
+
+	for (int _cellX = 0; _cellX < _columnCount; ++_cellX)
 	{
 		const int _ownCell = grid.CellAt(_cellX, _cellY);
+		const int _firstColumn = max(_cellX - _cellReach, 0);
+		const int _lastColumn = min(_cellX + _cellReach, _columnCount - 1);
+
 		for (int _ownSlot = grid.CellBegin(_ownCell); _ownSlot < grid.CellEnd(_ownCell); ++_ownSlot)
 		{
 			const int _index = grid.ItemAt(_ownSlot);
@@ -323,28 +362,27 @@ void ParticleSimulation::ApplyCohesionRow(const int _cellY, const int _cellReach
 				continue;
 			}
 
-			for (int _y = max(_cellY - _cellReach, 0); _y <= min(_cellY + _cellReach, grid.GetRowCount() - 1); ++_y)
+			/* OPTI : une seule plage de cases par ligne de cellules, au lieu d'une boucle par cellule */
+			for (int _y = _firstRow; _y <= _lastRow; ++_y)
 			{
-				for (int _x = max(_cellX - _cellReach, 0); _x <= min(_cellX + _cellReach, grid.GetColumnCount() - 1); ++_x)
+				const int _firstSlot = grid.CellBegin(grid.CellAt(_firstColumn, _y));
+				const int _lastSlot = grid.CellEnd(grid.CellAt(_lastColumn, _y));
+				for (int _slot = _firstSlot; _slot < _lastSlot; ++_slot)
 				{
-					const int _cell = grid.CellAt(_x, _y);
-					for (int _slot = grid.CellBegin(_cell); _slot < grid.CellEnd(_cell); ++_slot)
+					const int _other = grid.ItemAt(_slot);
+					if (_other <= _index || particles[_other].material != Material::Goo)
 					{
-						const int _other = grid.ItemAt(_slot);
-						if (_other <= _index || particles[_other].material != Material::Goo)
-						{
-							continue;
-						}
+						continue;
+					}
 
-						const sf::Vector2f _delta = particles[_other].position - particles[_index].position;
-						const float _distanceSquared = _delta.x * _delta.x + _delta.y * _delta.y;
-						if (_distanceSquared < _reachSquared && _distanceSquared > _minDistanceSquared)
-						{
-							const float _distance = sqrt(_distanceSquared);
-							const sf::Vector2f _pull = _delta / _distance * (settings.gooStrength * (_distance - _minDistance));
-							particles[_index].position += _pull;
-							particles[_other].position -= _pull;
-						}
+					const sf::Vector2f _delta = particles[_other].position - particles[_index].position;
+					const float _distanceSquared = _delta.x * _delta.x + _delta.y * _delta.y;
+					if (_distanceSquared < _reachSquared && _distanceSquared > _minDistanceSquared)
+					{
+						const float _distance = sqrt(_distanceSquared);
+						const sf::Vector2f _pull = _delta / _distance * (settings.gooStrength * (_distance - _minDistance));
+						particles[_index].position += _pull;
+						particles[_other].position -= _pull;
 					}
 				}
 			}

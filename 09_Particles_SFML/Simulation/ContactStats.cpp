@@ -28,6 +28,25 @@ void ContactStats::Merge(const Batch& _batch)
 	}
 }
 
+void ContactStats::Count(ContactBatch& _batch, const float _overlap) const
+{
+	++_batch.contacts;
+	_batch.worstOverlap = max(_batch.worstOverlap, _overlap);
+	const int _bucket = min(static_cast<int>(_overlap / radius * 8.0f), static_cast<int>(_batch.histogram.size()) - 1);
+	++_batch.histogram[_bucket];
+}
+
+void ContactStats::Merge(const ContactBatch& _batch)
+{
+	lock_guard<mutex> _guard(statsMutex);
+	contacts += _batch.contacts;
+	worstOverlap = max(worstOverlap, _batch.worstOverlap);
+	for (size_t _index = 0; _index < histogram.size(); ++_index)
+	{
+		histogram[_index] += _batch.histogram[_index];
+	}
+}
+
 void ContactStats::Reset()
 {
 	lock_guard<mutex> _guard(statsMutex);

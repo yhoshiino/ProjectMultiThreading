@@ -231,28 +231,29 @@ void ParticleSimulation::SolveCollisions()
 			continue;
 		}
 
-		batchStats.assign(_bandCount, ContactBatch()); // OPTI : un petit compteur par ligne, plus de tableau de chevauchements
+		batchStats.assign(_bandCount, ContactStats::Batch()); // OPTI : un petit compteur par ligne, plus de tableau de chevauchements
 		batchStats.assign(_bandCount, ContactStats::Batch());
 
 		/* Un lot = une ligne de cellules ; les lignes d'une même passe sont indépendantes */
 		pool->ParallelFor(_bandCount, 1, [&](const int _batch, const int _begin, const int _end) {
 			for (int _band = _begin; _band < _end; ++_band)
 			{
-				SolveCollisionsRow(_color + _band * _stride, batchStats[_batch]);
+				const int _row = _color + _band * _stride;
+				SolveCollisionsRow(_row, batchStats[_band]);
 			}
 			});
 
 		/* Fusion : une somme et un maximum ne dépendent pas de l'ordre, et on ne prend le verrou qu'une fois par ligne */
-		for (const ContactBatch& _lineStats : batchStats)
+		for (const ContactStats::Batch& _lineStats : batchStats)
 		{
 			stats.Merge(_lineStats);
 		}
 	}
-		/* Fusion des stats dans l'ordre des lignes : même ordre en mono et en multi */
-		for (const ContactStats::Batch& _batch : batchStats)
-		{
-			stats.Merge(_batch);
-		}
+
+	/* Fusion des stats dans l'ordre des lignes : même ordre en mono et en multi */
+	for (const ContactStats::Batch& _batch : batchStats)
+	{
+		stats.Merge(_batch);
 	}
 
 	pool->ParallelFor(_particleCount, BATCH_SIZE, [&](const int, const int _begin, const int _end) {
@@ -263,7 +264,7 @@ void ParticleSimulation::SolveCollisions()
 		});
 }
 
-void ParticleSimulation::SolveCollisionsRow(const int _cellY, ContactBatch& _batch)
+void ParticleSimulation::SolveCollisionsRow(const int _cellY, ContactStats::Batch& _batch)
 {
 	const int _columnCount = grid.GetColumnCount();
 	const int _firstRow = max(_cellY - 1, 0);
@@ -302,7 +303,7 @@ void ParticleSimulation::SolveCollisionsRow(const int _cellY, ContactBatch& _bat
 						const sf::Vector2f _push = _delta / _distance * (0.5f * _overlap);
 						particles[_index].position += _push;
 						particles[_other].position -= _push; // Sans risque : aucune autre ligne de la passe n'arrive ici
-						stats.Count(_batch, _overlap);
+						stats.Record(_batch, _overlap);
 					}
 				}
 			}

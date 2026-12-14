@@ -90,7 +90,7 @@ private:
 
 	/* Le travail d'UN lot [_begin, _end[ ou d'UNE ligne de cellules */
 	void IntegrateRange(const int _batch, const int _begin, const int _end, const float _subDeltaTime, const MouseInput& _mouse);
-	void SolveCollisionsRow(const int _cellY, ContactBatch& _batch);
+	void SolveCollisionsRow(const int _cellY, ContactStats::Batch& _batch);
 	void ApplyCohesionRow(const int _cellY, const int _cellReach);
 
 	void KeepInWorld(Particle& _particle) const;
@@ -118,7 +118,6 @@ private:
 	/* Multithread */
 	static constexpr int BATCH_SIZE = 1024;      // Taille d'un lot : FIXE, indépendante du nombre de threads
 	unique_ptr<ThreadPool> pool;                 // 0 thread = mono
-	vector<ContactBatch> batchStats;            // Un petit compteur par ligne de cellules (statistiques de contact)
 	vector<ContactStats::Batch> batchStats;      // Un lot de stats par ligne de cellules : fusionnés dans l'ordre
 	uint32_t noiseStep = 0;                      // Change à chaque Integrate : renouvelle la turbulence
 };

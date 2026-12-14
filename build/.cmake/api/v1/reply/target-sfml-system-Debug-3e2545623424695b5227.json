@@ -1,0 +1,65 @@
+{
+	"abstract" : true,
+	"artifacts" : 
+	[
+		{
+			"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/ThirdParty/SFML/bin/sfml-system-d-3.dll"
+		},
+		{
+			"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/ThirdParty/SFML/lib/sfml-system-d.lib"
+		}
+	],
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include"
+		],
+		"files" : 
+		[
+			"ThirdParty/SFML/Sfml.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 28,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 7,
+				"parent" : 2
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "sfml-system::@6890427a1f51a3e7e1df",
+	"imported" : true,
+	"local" : true,
+	"name" : "sfml-system",
+	"nameOnDisk" : "sfml-system-d-3.dll",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sources" : [],
+	"type" : "SHARED_LIBRARY"
+}

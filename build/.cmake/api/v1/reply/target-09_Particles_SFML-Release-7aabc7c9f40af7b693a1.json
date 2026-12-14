@@ -98,6 +98,18 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "sfml-graphics::@6890427a1f51a3e7e1df"
+		}
+	],
 	"compileGroups" : 
 	[
 		{
@@ -138,16 +150,28 @@
 			[
 				{
 					"backtrace" : 10,
+<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
 					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
 				},
 				{
 					"backtrace" : 10,
 					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading"
+========
+					"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/09_Particles_SFML"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading"
+>>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				},
 				{
 					"backtrace" : 3,
 					"isSystem" : true,
+<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
 					"path" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/ThirdParty/SFML/include"
+========
+					"path" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/ThirdParty/SFML/include"
+>>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				}
 			],
 			"language" : "CXX",
@@ -167,13 +191,17 @@
 				6,
 				8,
 				10,
-				12
+				13
 			]
 		}
 	],
 	"debugger" : 
 	{
+<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
 		"workingDirectory" : "C:/Users/npeygourdi/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
+========
+		"workingDirectory" : "D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/09_Particles_SFML"
+>>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 	},
 	"dependencies" : 
 	[
@@ -191,22 +219,38 @@
 				"role" : "flags"
 			},
 			{
-				"fragment" : "/machine:x64 /INCREMENTAL:NO /subsystem:console",
+				"fragment" : "/machine:x64 /INCREMENTAL:NO",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "/subsystem:console",
 				"role" : "flags"
 			},
 			{
 				"backtrace" : 3,
+<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
 				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics.lib",
+========
+				"fragment" : "D:\\SteamLibrary\\steamapps\\common\\Celeste\\Mods\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics.lib",
+>>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
+<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
 				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window.lib",
+========
+				"fragment" : "D:\\SteamLibrary\\steamapps\\common\\Celeste\\Mods\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window.lib",
+>>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
+<<<<<<<< Updated upstream:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-7aabc7c9f40af7b693a1.json
 				"fragment" : "C:\\Users\\npeygourdi\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system.lib",
+========
+				"fragment" : "D:\\SteamLibrary\\steamapps\\common\\Celeste\\Mods\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system.lib",
+>>>>>>>> Stashed changes:build/.cmake/api/v1/reply/target-09_Particles_SFML-Release-e75b4428ec4e84adeb3d.json
 				"role" : "libraries"
 			},
 			{
@@ -216,6 +260,13 @@
 		],
 		"language" : "CXX"
 	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "sfml-graphics::@6890427a1f51a3e7e1df"
+		}
+	],
 	"name" : "09_Particles_SFML",
 	"nameOnDisk" : "09_Particles_SFML.exe",
 	"paths" : 
@@ -255,14 +306,14 @@
 				11,
 				12,
 				13,
-				14
+				14,
+				15
 			]
 		},
 		{
 			"name" : "Common",
 			"sourceIndexes" : 
 			[
-				15,
 				16,
 				17,
 				18,
@@ -273,7 +324,8 @@
 				23,
 				24,
 				25,
-				26
+				26,
+				27
 			]
 		}
 	],
@@ -343,6 +395,11 @@
 		{
 			"backtrace" : 2,
 			"path" : "09_Particles_SFML/Simulation/ContactStats.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 2,
+			"path" : "09_Particles_SFML/Simulation/ParticleGrid.h",
 			"sourceGroupIndex" : 2
 		},
 		{

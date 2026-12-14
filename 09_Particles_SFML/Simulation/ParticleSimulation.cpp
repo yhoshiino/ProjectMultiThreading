@@ -175,12 +175,12 @@ void ParticleSimulation::IntegrateRange(const int _batch, const int _begin, cons
 }
 
 /* ------------------------------------------------------------
-* Grille (mono-thread pour l'instant)
+* Grille (construite par le pool : voir ParticleGrid.h)
 * ------------------------------------------------------------ */
 
 void ParticleSimulation::BuildGrid()
 {
-	grid.Build(static_cast<int>(particles.size()), [this](const int _index) { return particles[_index].position; });
+	grid.Build(*pool, static_cast<int>(particles.size()), [this](const int _index) { return particles[_index].position; }, BATCH_SIZE);
 }
 
 /* ------------------------------------------------------------
@@ -208,27 +208,20 @@ void ParticleSimulation::SolveCollisions()
 			continue;
 		}
 
-		batchOverlaps.resize(_bandCount);
-		for (vector<float>& _overlaps : batchOverlaps)
-		{
-			_overlaps.clear();
-		}
+		batchStats.assign(_bandCount, ContactStats::Batch());
 
 		/* Un lot = une ligne de cellules ; les lignes d'une même passe sont indépendantes */
 		pool->ParallelFor(_bandCount, 1, [&](const int _batch, const int _begin, const int _end) {
 			for (int _band = _begin; _band < _end; ++_band)
 			{
-				SolveCollisionsRow(_color + _band * _stride, batchOverlaps[_batch]);
+				SolveCollisionsRow(_color + _band * _stride, batchStats[_batch]);
 			}
 			});
 
 		/* Fusion des stats dans l'ordre des lignes : même ordre en mono et en multi */
-		for (const vector<float>& _overlaps : batchOverlaps)
+		for (const ContactStats::Batch& _batch : batchStats)
 		{
-			for (const float _overlap : _overlaps)
-			{
-				stats.Record(_overlap);
-			}
+			stats.Merge(_batch);
 		}
 	}
 
@@ -240,7 +233,7 @@ void ParticleSimulation::SolveCollisions()
 		});
 }
 
-void ParticleSimulation::SolveCollisionsRow(const int _cellY, vector<float>& _overlaps)
+void ParticleSimulation::SolveCollisionsRow(const int _cellY, ContactStats::Batch& _stats)
 {
 	for (int _cellX = 0; _cellX < grid.GetColumnCount(); ++_cellX)
 	{
@@ -273,7 +266,7 @@ void ParticleSimulation::SolveCollisionsRow(const int _cellY, vector<float>& _ov
 							const sf::Vector2f _push = _delta / _distance * (0.5f * _overlap);
 							particles[_index].position += _push;
 							particles[_other].position -= _push; // Sans risque : aucune autre ligne de la passe n'arrive ici
-							_overlaps.push_back(_overlap);
+							stats.Record(_stats, _overlap);
 						}
 					}
 				}

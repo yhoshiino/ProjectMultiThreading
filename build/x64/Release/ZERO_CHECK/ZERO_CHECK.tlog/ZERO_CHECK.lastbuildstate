@@ -1,2 +1,7 @@
+<<<<<<< Updated upstream
 PlatformToolSet=v143:VCToolArchitecture=Native64Bit:VCToolsVersion=14.43.34808:TargetPlatformVersion=10.0.28000.0:
 Release|x64|C:\Users\npeygourdi\Documents\GitHub\ProjectMultiThreading\build\|
+=======
+PlatformToolSet=v143:VCToolArchitecture=Native64Bit:VCToolsVersion=14.44.35207:TargetPlatformVersion=10.0.26100.0:
+Release|x64|D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\build\|
+>>>>>>> Stashed changes

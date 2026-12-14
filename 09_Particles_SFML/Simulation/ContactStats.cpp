@@ -8,13 +8,24 @@ ContactStats::ContactStats(const float _radius)
 {
 }
 
-void ContactStats::Record(const float _overlap)
+void ContactStats::Record(Batch& _batch, const float _overlap) const
 {
-	lock_guard<mutex> _guard(statsMutex); // Plusieurs threads pourront l'appeler : on protège
-	++contacts;
-	worstOverlap = max(worstOverlap, _overlap);
-	const int _bucket = min(static_cast<int>(_overlap / radius * 8.0f), static_cast<int>(histogram.size()) - 1);
-	++histogram[_bucket];
+	++_batch.contacts;
+	_batch.worstOverlap = max(_batch.worstOverlap, _overlap);
+	const int _bucket = min(static_cast<int>(_overlap / radius * 8.0f), static_cast<int>(_batch.histogram.size()) - 1);
+	++_batch.histogram[_bucket];
+}
+
+void ContactStats::Merge(const Batch& _batch)
+{
+	/* Compteurs entiers et max : le résultat ne dépend pas de l'ordre de fusion */
+	lock_guard<mutex> _guard(statsMutex);
+	contacts += _batch.contacts;
+	worstOverlap = max(worstOverlap, _batch.worstOverlap);
+	for (size_t _index = 0; _index < histogram.size(); ++_index)
+	{
+		histogram[_index] += _batch.histogram[_index];
+	}
 }
 
 void ContactStats::Reset()

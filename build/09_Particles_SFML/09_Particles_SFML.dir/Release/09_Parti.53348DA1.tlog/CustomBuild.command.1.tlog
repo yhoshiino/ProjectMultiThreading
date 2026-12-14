@@ -1,0 +1,10 @@
+^D:\STEAMLIBRARY\STEAMAPPS\COMMON\CELESTE\MODS\PROJECTMULTITHREADING\09_PARTICLES_SFML\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading -BD:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/build --check-stamp-file D:/SteamLibrary/steamapps/common/Celeste/Mods/ProjectMultiThreading/build/09_Particles_SFML/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

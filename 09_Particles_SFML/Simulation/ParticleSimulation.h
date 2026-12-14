@@ -84,12 +84,13 @@ private:
 	/* Les 4 étapes d'un sous-pas : elles découpent le travail en lots et attendent la fin */
 	void Integrate(const float _subDeltaTime, const MouseInput& _mouse);
 	void BuildGrid();
+	void SortParticlesByCell(); // OPTI : range les particules en mémoire dans l'ordre des cellules
 	void SolveCollisions();
 	void ApplyCohesion();
 
 	/* Le travail d'UN lot [_begin, _end[ ou d'UNE ligne de cellules */
 	void IntegrateRange(const int _batch, const int _begin, const int _end, const float _subDeltaTime, const MouseInput& _mouse);
-	void SolveCollisionsRow(const int _cellY, vector<float>& _overlaps);
+	void SolveCollisionsRow(const int _cellY, ContactBatch& _batch);
 	void ApplyCohesionRow(const int _cellY, const int _cellReach);
 
 	void KeepInWorld(Particle& _particle) const;
@@ -117,6 +118,6 @@ private:
 	/* Multithread */
 	static constexpr int BATCH_SIZE = 1024;      // Taille d'un lot : FIXE, indépendante du nombre de threads
 	unique_ptr<ThreadPool> pool;                 // 0 thread = mono
-	vector<vector<float>> batchOverlaps;         // Un tableau par lot : chevauchements, fusionnés dans l'ordre pour les stats
+	vector<ContactBatch> batchStats;            // Un petit compteur par ligne de cellules (statistiques de contact)
 	uint32_t noiseStep = 0;                      // Change à chaque Integrate : renouvelle la turbulence
 };

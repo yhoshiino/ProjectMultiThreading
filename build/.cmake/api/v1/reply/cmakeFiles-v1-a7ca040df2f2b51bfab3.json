@@ -1,0 +1,201 @@
+{
+	"globsDependent" : 
+	[
+		{
+			"expression" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/*.cpp",
+			"paths" : 
+			[
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/Main.cpp",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleBench.cpp",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleTest.cpp",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleWindow.cpp",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Rendu/ParticleRenderer.cpp",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ContactStats.cpp",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ParticleSimulation.cpp"
+			],
+			"recurse" : true
+		},
+		{
+			"expression" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/*.h",
+			"paths" : 
+			[
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleAppSettings.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleBench.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleTest.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Application/ParticleWindow.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Rendu/ParticleRenderer.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ContactStats.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ParticleSimulation.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML/Simulation/ParticleTypes.h"
+			],
+			"recurse" : true
+		},
+		{
+			"expression" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/*.h",
+			"paths" : 
+			[
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/BenchReport.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/Benchmark.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/BuildMode.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/HardwareInfo.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/LaunchMenu.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/OutputFolder.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/Profiler.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/ScreenCapture.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/SfmlHud.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/ThreadPool.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/TraceRecorder.h",
+				"C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/Common/UniformGrid.h"
+			],
+			"recurse" : true
+		}
+	],
+	"inputs" : 
+	[
+		{
+			"path" : "CMakeLists.txt"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/4.3.1-msvc1/CMakeSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/4.3.1-msvc1/CMakeCXXCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeGenericSystem.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeCXXInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Compiler/MSVC-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Compiler/MSVC.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-MSVC-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-MSVC.cmake"
+		},
+		{
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/4.3.1-msvc1/CMakeRCCompiler.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeRCInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Linker/MSVC-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Linker/MSVC.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Linker/Windows-MSVC-CXX.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Linker/Windows-MSVC.cmake"
+		},
+		{
+			"path" : "ThirdParty/SFML/Sfml.cmake"
+		},
+		{
+			"path" : "cmake/Projet09.cmake"
+		},
+		{
+			"path" : "09_Particles_SFML/CMakeLists.txt"
+		}
+	],
+	"kind" : "cmakeFiles",
+	"paths" : 
+	{
+		"build" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/build",
+		"source" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading"
+	},
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 1
+	}
+}

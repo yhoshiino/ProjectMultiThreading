@@ -2,10 +2,10 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "09_Particles_SFML/Debug/09_Particles_SFML.exe"
+			"path" : "09_Particles_SFML/Release/09_Particles_SFML.exe"
 		},
 		{
-			"path" : "09_Particles_SFML/Debug/09_Particles_SFML.pdb"
+			"path" : "09_Particles_SFML/Release/09_Particles_SFML.pdb"
 		}
 	],
 	"backtrace" : 2,
@@ -98,13 +98,25 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "sfml-graphics::@6890427a1f51a3e7e1df"
+		}
+	],
 	"compileGroups" : 
 	[
 		{
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "/DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -std:c++20 -MDd"
+					"fragment" : "/DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MD"
 				},
 				{
 					"backtrace" : 8,
@@ -138,16 +150,16 @@
 			[
 				{
 					"backtrace" : 10,
-					"path" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
+					"path" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
 				},
 				{
 					"backtrace" : 10,
-					"path" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading"
+					"path" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading"
 				},
 				{
 					"backtrace" : 3,
 					"isSystem" : true,
-					"path" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading/ThirdParty/SFML/include"
+					"path" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/ThirdParty/SFML/include"
 				}
 			],
 			"language" : "CXX",
@@ -173,7 +185,7 @@
 	],
 	"debugger" : 
 	{
-		"workingDirectory" : "C:/Users/tbouaifel/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
+		"workingDirectory" : "C:/Users/tarik/Documents/GitHub/ProjectMultiThreading/09_Particles_SFML"
 	},
 	"dependencies" : 
 	[
@@ -187,26 +199,30 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "/DWIN32 /D_WINDOWS /EHsc /Zi /Ob0 /Od /RTC1 -MDd",
+				"fragment" : "/DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -MD",
 				"role" : "flags"
 			},
 			{
-				"fragment" : "/machine:x64 /debug /INCREMENTAL /subsystem:console",
+				"fragment" : "/machine:x64 /INCREMENTAL:NO",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "/subsystem:console",
 				"role" : "flags"
 			},
 			{
 				"backtrace" : 3,
-				"fragment" : "C:\\Users\\tbouaifel\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics-d.lib",
+				"fragment" : "C:\\Users\\tarik\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-graphics.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-				"fragment" : "C:\\Users\\tbouaifel\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window-d.lib",
+				"fragment" : "C:\\Users\\tarik\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-window.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 7,
-				"fragment" : "C:\\Users\\tbouaifel\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system-d.lib",
+				"fragment" : "C:\\Users\\tarik\\Documents\\GitHub\\ProjectMultiThreading\\ThirdParty\\SFML\\lib\\sfml-system.lib",
 				"role" : "libraries"
 			},
 			{
@@ -216,6 +232,13 @@
 		],
 		"language" : "CXX"
 	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 3,
+			"id" : "sfml-graphics::@6890427a1f51a3e7e1df"
+		}
+	],
 	"name" : "09_Particles_SFML",
 	"nameOnDisk" : "09_Particles_SFML.exe",
 	"paths" : 

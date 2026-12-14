@@ -14,6 +14,11 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
 	"folder" : 
 	{
 		"name" : "CMakePredefinedTargets"
@@ -41,7 +46,7 @@
 		{
 			"backtrace" : 0,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/21b4594022d33f672430c89f980f2dbc/generate.stamp.rule",
+			"path" : "build/CMakeFiles/d46ca1491512e9b51d57c82039b3ee0b/generate.stamp.rule",
 			"sourceGroupIndex" : 0
 		}
 	],

@@ -1,105 +1,105 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\Main.cpp">
+    <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\Main.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.cpp">
+    <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.cpp">
+    <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.cpp">
+    <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.cpp">
       <Filter>Application</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.cpp">
+    <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.cpp">
       <Filter>Rendu</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.cpp">
+    <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.cpp">
       <Filter>Simulation</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.cpp">
+    <ClCompile Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.cpp">
       <Filter>Simulation</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleAppSettings.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleAppSettings.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleBench.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleTest.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Application\ParticleWindow.h">
       <Filter>Application</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Rendu\ParticleRenderer.h">
       <Filter>Rendu</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Simulation\ContactStats.h">
       <Filter>Simulation</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleSimulation.h">
       <Filter>Simulation</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleTypes.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\Simulation\ParticleTypes.h">
       <Filter>Simulation</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\BenchReport.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\BenchReport.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\Benchmark.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\Benchmark.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\BuildMode.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\BuildMode.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\HardwareInfo.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\HardwareInfo.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\LaunchMenu.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\LaunchMenu.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\OutputFolder.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\OutputFolder.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\Profiler.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\Profiler.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\ScreenCapture.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\ScreenCapture.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\SfmlHud.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\SfmlHud.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\ThreadPool.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\ThreadPool.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\TraceRecorder.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\TraceRecorder.h">
       <Filter>Common</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\Common\UniformGrid.h">
+    <ClInclude Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\Common\UniformGrid.h">
       <Filter>Common</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\09_Particles_SFML\CMakeLists.txt" />
+    <CustomBuild Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\09_Particles_SFML\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Application">
-      <UniqueIdentifier>{F53BB9CB-24E1-3E56-9C9B-387082CAA373}</UniqueIdentifier>
+      <UniqueIdentifier>{097F87E9-55EC-308E-B251-7A8413A6B041}</UniqueIdentifier>
     </Filter>
     <Filter Include="Common">
-      <UniqueIdentifier>{90D7C0F0-C821-3EB3-89B9-357724A03635}</UniqueIdentifier>
+      <UniqueIdentifier>{EF6A2621-B906-31C5-878F-A0479B7C36F4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Rendu">
-      <UniqueIdentifier>{2223C23B-0C80-360A-952F-531C443D0F86}</UniqueIdentifier>
+      <UniqueIdentifier>{5C356EA1-77B1-3326-8833-A499BC0A68B4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Simulation">
-      <UniqueIdentifier>{ECE091CC-3E97-325F-9282-09A5FC9D19AB}</UniqueIdentifier>
+      <UniqueIdentifier>{3B18AD2C-774F-3F14-B106-F72A65D99D11}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

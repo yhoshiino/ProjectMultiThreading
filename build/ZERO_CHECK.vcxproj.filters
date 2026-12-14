@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <CustomBuild Include="C:\Users\tbouaifel\Documents\GitHub\ProjectMultiThreading\build\CMakeFiles\21b4594022d33f672430c89f980f2dbc\generate.stamp.rule">
+    <CustomBuild Include="D:\SteamLibrary\steamapps\common\Celeste\Mods\ProjectMultiThreading\build\CMakeFiles\73d43a93cc6d568925ec2544fae4bdd7\generate.stamp.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="CMake Rules">
-      <UniqueIdentifier>{0CB0E795-631B-3E1E-BCEF-DD7CB9A6C5A4}</UniqueIdentifier>
+      <UniqueIdentifier>{919EF48A-A1AA-3F6A-ABBF-A5FCA829CEF7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

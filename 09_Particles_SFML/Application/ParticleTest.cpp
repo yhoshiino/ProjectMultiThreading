@@ -18,10 +18,10 @@ int ParticleTest::Run() const
 	const int _threadCount = HardwareInfo::DefaultThreadCount();
 	ParticleSimulation _mono(settings.simulation, settings.seed);
 	ParticleSimulation _multi(settings.simulation, settings.seed);
-	_mono.Reset(settings.testCount);
-	_multi.Reset(settings.testCount);
 	_mono.SetThreading(false, 1);
 	_multi.SetThreading(true, _threadCount);
+	_mono.Reset(settings.testCount); // Après SetThreading : le test couvre aussi le spawn multi
+	_multi.Reset(settings.testCount);
 
 	FrameProfile _profile;
 	for (int _frame = 0; _frame < settings.testFrames; ++_frame)

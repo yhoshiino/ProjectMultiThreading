@@ -98,8 +98,6 @@ private:
 
 	SimulationSettings settings;
 	unsigned int seed;
-	mt19937 random;
-	normal_distribution<float> turbulenceNoise{ 0.0f, 1.0f };
 	vector<Particle> particles;
 	float lastSubDeltaTime = 1.0f / 480.0f;
 	ContactStats stats;

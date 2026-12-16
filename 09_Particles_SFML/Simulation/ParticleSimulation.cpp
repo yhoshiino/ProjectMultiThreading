@@ -23,7 +23,7 @@ namespace
 }
 
 ParticleSimulation::ParticleSimulation(const SimulationSettings& _settings, const unsigned int _seed)
-	: settings(_settings), seed(_seed), random(_seed), stats(_settings.radius)
+	: settings(_settings), seed(_seed), stats(_settings.radius)
 {
 	grid.Configure(settings.worldWidth, settings.worldHeight, settings.radius * 2.0f);
 	EnsurePool();
@@ -31,8 +31,6 @@ ParticleSimulation::ParticleSimulation(const SimulationSettings& _settings, cons
 
 void ParticleSimulation::Reset(const int _count)
 {
-	random.seed(seed); // Même graine = même scène : indispensable pour comparer mono et multi
-	turbulenceNoise.reset();
 	noiseStep = 0;     // Même turbulence après chaque Reset : indispensable pour comparer mono et multi
 	particles.clear();
 	AddParticles(_count);
@@ -49,19 +47,26 @@ void ParticleSimulation::AddParticles(const int _count)
 	const int _columns = static_cast<int>((settings.worldWidth - settings.radius * 2.0f) / _spacing);
 	const int _rows = static_cast<int>(settings.worldHeight / _spacing);
 	const int _gooCount = static_cast<int>(_count * settings.gooFraction);
-	uniform_real_distribution<float> _jitter(-0.2f, 0.2f);
-	uniform_real_distribution<float> _speed(-0.5f, 0.5f);
 
-	for (int _index = 0; _index < _count; ++_index)
-	{
-		const int _column = _index % _columns;
-		const int _row = (_index / _columns) % _rows;
-		Particle _particle;
-		_particle.position = { settings.radius + 0.5f + _column * _spacing + _jitter(random), settings.radius + 0.5f + _row * _spacing + _jitter(random) };
-		_particle.previousPosition = _particle.position - sf::Vector2f(_speed(random), _speed(random));
-		_particle.material = _index < _gooCount ? Material::Goo : Material::Sand;
-		particles.push_back(_particle);
-	}
+	const int _first = static_cast<int>(particles.size());
+	particles.resize(_first + _count); // Taille fixée AVANT le multi : aucune réallocation pendant que les threads écrivent
+
+	pool->ParallelFor(_count, BATCH_SIZE, [&](const int _batch, const int _begin, const int _end) {
+		/* Générateur et distributions LOCAUX au lot : leur état change à chaque tirage, on ne les partage pas */
+		minstd_rand _random(MixSeed(seed, static_cast<uint32_t>(_first), static_cast<uint32_t>(_batch)));
+		uniform_real_distribution<float> _jitter(-0.2f, 0.2f);
+		uniform_real_distribution<float> _speed(-0.5f, 0.5f);
+
+		for (int _index = _begin; _index < _end; ++_index)
+		{
+			const int _column = _index % _columns;
+			const int _row = (_index / _columns) % _rows;
+			Particle& _particle = particles[_first + _index];
+			_particle.position = { settings.radius + 0.5f + _column * _spacing + _jitter(_random), settings.radius + 0.5f + _row * _spacing + _jitter(_random) };
+			_particle.previousPosition = _particle.position - sf::Vector2f{ _speed(_random), _speed(_random) };
+			_particle.material = _index < _gooCount ? Material::Goo : Material::Sand;
+		}
+		});
 }
 
 void ParticleSimulation::SetThreading(const bool _multithreaded, const int _threadCount)
@@ -232,7 +237,6 @@ void ParticleSimulation::SolveCollisions()
 		}
 
 		batchStats.assign(_bandCount, ContactStats::Batch()); // OPTI : un petit compteur par ligne, plus de tableau de chevauchements
-		batchStats.assign(_bandCount, ContactStats::Batch());
 
 		/* Un lot = une ligne de cellules ; les lignes d'une même passe sont indépendantes */
 		pool->ParallelFor(_bandCount, 1, [&](const int _batch, const int _begin, const int _end) {
@@ -248,12 +252,6 @@ void ParticleSimulation::SolveCollisions()
 		{
 			stats.Merge(_lineStats);
 		}
-	}
-
-	/* Fusion des stats dans l'ordre des lignes : même ordre en mono et en multi */
-	for (const ContactStats::Batch& _batch : batchStats)
-	{
-		stats.Merge(_batch);
 	}
 
 	pool->ParallelFor(_particleCount, BATCH_SIZE, [&](const int, const int _begin, const int _end) {

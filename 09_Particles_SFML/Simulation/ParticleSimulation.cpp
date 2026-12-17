@@ -5,7 +5,7 @@
 
 namespace
 {
-	constexpr float MAX_STEP_RADIUS_FRACTION = 0.5f;
+	constexpr float MAX_STEP_RADIUS_FRACTION = 1.0f;
 	/* Mélange (graine, pas, lot) en une graine : chaque lot a son propre flux de nombres aléatoires */
 	uint32_t MixSeed(const uint32_t _a, const uint32_t _b, const uint32_t _c)
 	{

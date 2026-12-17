@@ -2,8 +2,6 @@
 
 #include <SFML/Graphics.hpp>
 
-#include <unordered_map>
-
 #include "Common/SfmlHud.h"
 #include "Simulation/ParticleSimulation.h"
 
@@ -19,9 +17,8 @@ class ParticleRenderer
 public:
 	void BuildVertices(const ParticleSimulation& _simulation, sf::VertexArray& _vertices, FrameProfile& _profile) const;
 
+
 private:
 	sf::Color SpeedColor(const float _speed, const Material _material) const;
 
-	/* Les couleurs déjà calculées, par vitesse arrondie : on ne refait pas le calcul à chaque particule */
-	mutable unordered_map<int, sf::Color> colorCache;
 };

@@ -5,7 +5,7 @@
 
 namespace
 {
-	constexpr float MAX_STEP_RADIUS_FRACTION = 1.0f;
+	constexpr float MAX_STEP_RADIUS_FRACTION = 0.3f;
 	/* Mélange (graine, pas, lot) en une graine : chaque lot a son propre flux de nombres aléatoires */
 	uint32_t MixSeed(const uint32_t _a, const uint32_t _b, const uint32_t _c)
 	{
@@ -27,6 +27,8 @@ ParticleSimulation::ParticleSimulation(const SimulationSettings& _settings, cons
 {
 	grid.Configure(settings.worldWidth, settings.worldHeight, settings.radius * 2.0f);
 	EnsurePool();
+	particles.reserve(100'000);
+	sortedParticles.reserve(100'000);
 }
 
 void ParticleSimulation::Reset(const int _count)
@@ -39,32 +41,43 @@ void ParticleSimulation::Reset(const int _count)
 void ParticleSimulation::AddParticles(const int _count)
 {
 	/*
-	* Les nouvelles particules apparaissent en haut, rangées en lignes SANS se chevaucher :
-	* deux particules créées l'une sur l'autre se repousseraient violemment et tout exploserait.
-	* Les premières lignes créées sont de la glu, le reste du sable.
+	* Les nouvelles particules apparaissent en haut, rangées en lignes sans se chevaucher entre elles.
+	* Le premier quart de chaque ajout est de la glu, le reste du sable.
 	*/
 	const float _spacing = settings.radius * 2.0f + 0.5f;
+	const float _origin = settings.radius + 0.5f;
 	const int _columns = static_cast<int>((settings.worldWidth - settings.radius * 2.0f) / _spacing);
 	const int _rows = static_cast<int>(settings.worldHeight / _spacing);
 	const int _gooCount = static_cast<int>(_count * settings.gooFraction);
 
 	const int _first = static_cast<int>(particles.size());
-	particles.resize(_first + _count); // Taille fixée AVANT le multi : aucune réallocation pendant que les threads écrivent
+	particles.resize(_first + _count); // Taille fixée AVANT le multi : pas de réallocation pendant que les threads écrivent
 
 	pool->ParallelFor(_count, BATCH_SIZE, [&](const int _batch, const int _begin, const int _end) {
-		/* Générateur et distributions LOCAUX au lot : leur état change à chaque tirage, on ne les partage pas */
+		/* Générateur et distributions locaux au lot : leur état change à chaque tirage */
 		minstd_rand _random(MixSeed(seed, static_cast<uint32_t>(_first), static_cast<uint32_t>(_batch)));
 		uniform_real_distribution<float> _jitter(-0.2f, 0.2f);
 		uniform_real_distribution<float> _speed(-0.5f, 0.5f);
 
+		/* Colonne et ligne calculées une fois par lot, puis incrémentées */
+		int _column = _begin % _columns;
+		int _row = (_begin / _columns) % _rows;
+
 		for (int _index = _begin; _index < _end; ++_index)
 		{
-			const int _column = _index % _columns;
-			const int _row = (_index / _columns) % _rows;
 			Particle& _particle = particles[_first + _index];
-			_particle.position = { settings.radius + 0.5f + _column * _spacing + _jitter(_random), settings.radius + 0.5f + _row * _spacing + _jitter(_random) };
+			_particle.position = { _origin + _column * _spacing + _jitter(_random), _origin + _row * _spacing + _jitter(_random) };
 			_particle.previousPosition = _particle.position - sf::Vector2f{ _speed(_random), _speed(_random) };
 			_particle.material = _index < _gooCount ? Material::Goo : Material::Sand;
+
+			if (++_column == _columns)
+			{
+				_column = 0;
+				if (++_row == _rows)
+				{
+					_row = 0;
+				}
+			}
 		}
 		});
 }
@@ -119,12 +132,12 @@ void ParticleSimulation::Step(const float _deltaTime, const MouseInput& _mouse, 
 			BuildGrid();
 		}
 		{
-			StageScope _scope(_profile, "Collisions");
-			SolveCollisions();
-		}
-		{
 			StageScope _scope(_profile, "Cohesion");
 			ApplyCohesion();
+		}
+		{
+			StageScope _scope(_profile, "Collisions");
+			SolveCollisions();
 		}
 	}
 }

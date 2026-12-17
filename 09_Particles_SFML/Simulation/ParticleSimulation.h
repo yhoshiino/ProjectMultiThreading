@@ -27,7 +27,7 @@ using namespace std;
 *   1. Integration : la gravité, la turbulence et la souris déplacent chaque particule (intégration de Verlet)
 *   2. Grille      : on range les particules dans une grille, pour ne tester que les voisines
 *   3. Collisions  : deux particules qui se chevauchent sont écartées, puis on les garde dans la boîte
-*   4. Cohesion    : les grains de glu proches s'attirent
+*   4. Cohesion    : les grains de glu proches s'attirent (un sous-pas sur deux)
 * Le dessin est fait par ParticleRenderer.
 *
 * MULTITHREAD : chaque étape découpe les particules en lots de taille FIXE (BATCH_SIZE) et les confie au pool.
@@ -48,6 +48,11 @@ public:
 	string GetModeLabel() const;
 
 	void Step(const float _deltaTime, const MouseInput& _mouse, FrameProfile& _profile);
+
+	ThreadPool& GetPool() const // Le rendu utilise le même pool
+	{
+		return *pool;
+	}
 
 	const vector<Particle>& GetParticles() const
 	{
@@ -99,6 +104,7 @@ private:
 	SimulationSettings settings;
 	unsigned int seed;
 	vector<Particle> particles;
+	vector<Particle> sortedParticles; // Tampon du tri, gardé d'une frame à l'autre : plus d'allocation à chaque frame
 	float lastSubDeltaTime = 1.0f / 480.0f;
 	ContactStats stats;
 	ParticleGrid grid; // Taille de cellule = diamètre : deux particules en contact sont dans des cellules voisines
